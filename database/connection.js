@@ -1,7 +1,8 @@
-//here we write connection code for database
-const {Sequelize,DataType} = require('sequelize');
 
-const sequelize = new Sequelize("postgresql://postgres.bgatkvqdjiyxgyoeqtij:Beepin@@2057@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true")
+//here we write connection code for database
+const {Sequelize,DataTypes} = require('sequelize');
+
+const sequelize = new Sequelize(process.env.DATABASE_URL,)
 
 
 sequelize.authenticate()

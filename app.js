@@ -1,7 +1,9 @@
+require('dotenv').config()
 const express = require('express');
 const app = express();
 require('./database/connection')
 
+const port = 3000
 
 app.get('/books',(req,res)=>{
   //logic to fetch books from database
@@ -29,6 +31,6 @@ app.patch('/books/:id',(req,res)=>{
   })
 })
 
-app.listen("4000",()=>{
-  console.log("Server is running on port 4000");
+app.listen(process.env.PORT,()=>{
+  console.log(`Server is running on port ${port}`);
 })
